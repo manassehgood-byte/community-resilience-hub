@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report a Problem — Community Resilience Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .report-card {
+      background: #fff8e1;
+      border: 1px solid #ffecb3;
+      border-radius: 8px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .report-card label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 500;
+    }
+    .report-card select,
+    .report-card textarea,
+    .report-card input {
+      width: 100%;
+      max-width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .report-card textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+    #report-message {
+      margin-top: 1rem;
+      font-weight: bold;
+      color: #1a3a5c;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #1a3a5c;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Community Resilience Hub</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="solution.html">Solution</a>
+      <a href="sdgs.html">SDGs</a>
+      <a href="users.html">Users</a>
+      <a href="demo.html">Demo</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Report a Problem</h2>
+    <p>Use this form to tell the local operator about an issue with the water point, garden, or monitoring system.</p>
+
+    <div class="report-card">
+      <form onsubmit="return submitReport(event)">
+        <label for="issue-type">What needs attention?</label>
+        <select id="issue-type" required>
+          <option value="Water point">Water point</option>
+          <option value="Garden / irrigation">Garden / irrigation</option>
+          <option value="Monitoring / sensors">Monitoring / sensors</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="name">Your name (optional)</label>
+        <input type="text" id="name" placeholder="e.g. Amina">
+
+        <label for="description">Description of the problem</label>
+        <textarea id="description" placeholder="Describe what you noticed..." required></textarea>
+
+        <button type="submit">Send report</button>
+      </form>
+
+      <p id="report-message"></p>
+    </div>
+
+    <a href="demo.html" class="back-link">← Back to HubConnect</a>
+  </main>
+
+  <footer>
+    <p>Global Citizenship Project • SDG 1 • SDG 2 • SDG 6</p>
+  </footer>
+
+  <script>
+    function submitReport(event) {
+      event.preventDefault();
+      var type = document.getElementById("issue-type").value;
+      var name = document.getElementById("name").value.trim();
+      var msg = "Report received for " + type + ". The local operator has been notified.";
+      if (name) {
+        msg = "Thank you, " + name + ". " + msg;
+      }
+      document.getElementById("report-message").textContent = msg;
+      document.getElementById("description").value = "";
+      return false;
+    }
+  </script>
+</body>
+</html>

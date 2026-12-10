@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Point Status — Community Resilience Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .status-card {
+      background: #e8f5e9;
+      border: 1px solid #c8e6c9;
+      border-radius: 8px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .badge {
+      display: inline-block;
+      background: #2e7d32;
+      color: white;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+    .status-box {
+      background: white;
+      border: 1px solid #c8e6c9;
+      border-radius: 6px;
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 0.98rem;
+    }
+    .status-row:last-child {
+      border-bottom: none;
+    }
+    .status-label {
+      color: #555;
+    }
+    .status-value {
+      font-weight: bold;
+      color: #1a3a5c;
+    }
+    .ok {
+      color: #2e7d32;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #1a3a5c;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Community Resilience Hub</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="solution.html">Solution</a>
+      <a href="sdgs.html">SDGs</a>
+      <a href="users.html">Users</a>
+      <a href="demo.html">Demo</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Water Point Status</h2>
+    <p>Check the current status of the community water point before collecting water.</p>
+
+    <div class="status-card">
+      <h3 style="margin-top:0;">Water point <span class="badge">Operational</span></h3>
+      <p>Click the button below to refresh the latest readings from the local sensors.</p>
+      <button onclick="checkStatus()">Check Status</button>
+
+      <div id="statusBox" class="status-box" style="display:none;">
+        <div class="status-row">
+          <span class="status-label">Tank level</span>
+          <span class="status-value ok" id="tank">78% full</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Last water test</span>
+          <span class="status-value" id="test">8 Dec 2026 – Safe</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Solar / pump</span>
+          <span class="status-value ok" id="solar">Normal</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Flow rate</span>
+          <span class="status-value" id="flow">Normal</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">System message</span>
+          <span class="status-value" id="msg">Ready for collection</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="demo.html" class="back-link">← Back to HubConnect</a>
+  </main>
+
+  <footer>
+    <p>Global Citizenship Project • SDG 1 • SDG 2 • SDG 6</p>
+  </footer>
+
+  <script>
+    function checkStatus() {
+      var levels = ["82% full", "78% full", "65% full", "91% full", "74% full"];
+      var messages = [
+        "Ready for collection",
+        "Ready for collection",
+        "Tank level lower than usual – operator notified",
+        "Ready for collection",
+        "Ready for collection"
+      ];
+      var i = Math.floor(Math.random() * levels.length);
+
+      document.getElementById("tank").textContent = levels[i];
+      document.getElementById("test").textContent = "8 Dec 2026 – Safe";
+      document.getElementById("solar").textContent = "Normal";
+      document.getElementById("flow").textContent = "Normal";
+      document.getElementById("msg").textContent = messages[i];
+
+      document.getElementById("statusBox").style.display = "block";
+    }
+  </script>
+</body>
+</html>
